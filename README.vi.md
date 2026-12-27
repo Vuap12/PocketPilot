@@ -10,10 +10,9 @@ Một nguyên mẫu máy tính từ xa thử nghiệm, được triển khai đ�
 
 ## Tính năng
 
-- Hình ảnh màn hình chính (primary-screen) dạng JPEG qua WebSocket, có xác thực.
-- Điều khiển chuột cảm ứng và bàn phím, kèm các phím tắt.
+- Xem trước hình ảnh màn hình chính (primary-screen) dạng JPEG bằng cơ chế hỏi định kỳ (polling), không phải truyền video (video streaming).
+- Điều khiển chuột cảm ứng để nhấp (touch-to-click), nhập liệu bằng bàn phím và các phím tắt.
 - Ghép nối (pairing) bằng mã PIN dùng một lần, cần phê duyệt trực tiếp trên máy tính, kèm phiên (session) có thời hạn.
-- Xác thực và giới hạn tốc độ (rate limiting) để giảm nguy cơ bị lạm dụng trong mạng nội bộ (LAN).
 - Giao diện web có thể cài đặt như ứng dụng (PWA), có sẵn màn hình dự phòng khi ngoại tuyến (offline fallback screen).
 - Các kiểm thử tự động cho logic xác thực và kiểm tra đầu vào.
 
@@ -31,7 +30,7 @@ Tìm địa chỉ IPv4 riêng (private IPv4) của Wi-Fi trên máy tính, chẳ
 
 ```powershell
 .\.venv\Scripts\python.exe make_cert.py 192.168.1.25
-.\.venv\Scripts\python.exe pocketpilot.py --host 192.168.1.25
+.\.venv\Scripts\python.exe pocketpilot.py --host 192.168.1.25 --cert certs\server.crt --key certs\server.key
 ```
 
 Gõ `ALLOW` trực tiếp trên máy tính, kết nối điện thoại vào cùng mạng Wi-Fi tin cậy, rồi mở địa chỉ HTTPS hiển thị trên màn hình. Trình duyệt có thể cảnh báo về chứng chỉ tự ký (self-signed certificate) được tạo tại máy của bạn; chỉ tiếp tục khi địa chỉ và chứng chỉ đúng là của máy của bạn, và **tuyệt đối không chấp nhận một cách mù quáng các chứng chỉ không xác định trên các mạng khác**. Sau đó nhập mã PIN dùng một lần. Chỉ cho phép máy chủ qua Windows Firewall trên mạng riêng (private network), và **đừng mở cổng trên router (port forwarding) hay công khai máy chủ ra mạng công cộng/Internet**. Dự án không dành cho truy cập không người giám sát (unattended access).
@@ -44,11 +43,11 @@ python -m unittest discover -s tests -v
 
 ## Trạng thái và giới hạn
 
-Đây là một nguyên mẫu ở giai đoạn đầu, chưa được tăng cường bảo mật (hardened) cho môi trường production và chưa được kiểm toán bảo mật độc lập. Việc kiểm thử trên thiết bị thật còn hạn chế, và độ trễ của hình ảnh màn hình có thể thay đổi tùy theo mạng và phần cứng. Xem [SECURITY.md](SECURITY.md) để biết thêm.
+Đây là một nguyên mẫu ở giai đoạn đầu: máy chủ Windows và giao diện trình duyệt đã chạy được ở mức nguyên mẫu, nhưng dự án chưa được tăng cường bảo mật (hardened) cho môi trường production, chưa được kiểm toán bảo mật độc lập, việc kiểm thử trên thiết bị thật còn hạn chế, và độ trễ của hình ảnh màn hình có thể thay đổi tùy theo mạng và phần cứng. Đừng dùng PocketPilot cho các máy tính chứa dữ liệu nhạy cảm, và đừng để máy chủ chạy không có người giám sát. Xem [SECURITY.md](SECURITY.md) để biết thêm.
 
 ## Lộ trình
 
-1. Kiểm thử trên thiết bị thật và cải thiện độ trễ của hình ảnh màn hình.
+1. Kiểm chứng trên thiết bị thật và cải thiện độ trễ của hình ảnh màn hình.
 2. Rà soát bảo mật, kèm việc lưu token (token storage) an toàn hơn.
 3. Đóng gói ứng dụng cho Windows.
 4. Hỗ trợ thêm các hệ điều hành máy chủ khác.
