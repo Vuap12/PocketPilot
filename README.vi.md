@@ -10,10 +10,11 @@ Một nguyên mẫu máy tính từ xa thử nghiệm, được triển khai đ�
 
 ## Tính năng
 
-- Ghép nối (pairing) bằng mã PIN dùng một lần, cần phê duyệt trực tiếp trên máy tính.
-- Hình ảnh màn hình trực tiếp, điều khiển chuột cảm ứng, nhập liệu bằng bàn phím và các phím tắt.
-- Kết nối HTTPS và WebSocket được xác thực, kèm giới hạn tốc độ (rate limiting).
-- Giao diện web có thể cài đặt như ứng dụng (PWA).
+- Hình ảnh màn hình chính (primary-screen) dạng JPEG qua WebSocket, có xác thực.
+- Điều khiển chuột cảm ứng và bàn phím, kèm các phím tắt.
+- Ghép nối (pairing) bằng mã PIN dùng một lần, cần phê duyệt trực tiếp trên máy tính, kèm phiên (session) có thời hạn.
+- Xác thực và giới hạn tốc độ (rate limiting) để giảm nguy cơ bị lạm dụng trong mạng nội bộ (LAN).
+- Giao diện web có thể cài đặt như ứng dụng (PWA), có sẵn màn hình dự phòng khi ngoại tuyến (offline fallback screen).
 - Các kiểm thử tự động cho logic xác thực và kiểm tra đầu vào.
 
 ## Bắt đầu trên Windows
@@ -30,7 +31,7 @@ Tìm địa chỉ IPv4 riêng (private IPv4) của Wi-Fi trên máy tính, chẳ
 
 ```powershell
 .\.venv\Scripts\python.exe make_cert.py 192.168.1.25
-.\.venv\Scripts\python.exe pocketpilot.py --host 192.168.1.25 --cert certs\server.crt --key certs\server.key
+.\.venv\Scripts\python.exe pocketpilot.py --host 192.168.1.25
 ```
 
 Gõ `ALLOW` trực tiếp trên máy tính, kết nối điện thoại vào cùng mạng Wi-Fi tin cậy, rồi mở địa chỉ HTTPS hiển thị trên màn hình. Trình duyệt có thể cảnh báo về chứng chỉ tự ký (self-signed certificate) được tạo tại máy của bạn; chỉ tiếp tục khi địa chỉ và chứng chỉ đúng là của máy của bạn, và **tuyệt đối không chấp nhận một cách mù quáng các chứng chỉ không xác định trên các mạng khác**. Sau đó nhập mã PIN dùng một lần. Chỉ cho phép máy chủ qua Windows Firewall trên mạng riêng (private network), và **đừng mở cổng trên router (port forwarding) hay công khai máy chủ ra mạng công cộng/Internet**. Dự án không dành cho truy cập không người giám sát (unattended access).
