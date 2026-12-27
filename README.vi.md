@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/flower290602-wq/PocketPilot/actions/workflows/tests.yml/badge.svg)](https://github.com/flower290602-wq/PocketPilot/actions/workflows/tests.yml)
 
-[English](README.md) · [Lộ trình](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Danh sách kiểm thử thủ công](docs/MANUAL_TEST_CHECKLIST.md) · [Các issue đang mở](https://github.com/flower290602-wq/PocketPilot/issues)
+[English](README.md) · [Lộ trình](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Danh sách kiểm thử thủ công](docs/TESTING.md) · [Các issue đang mở](https://github.com/flower290602-wq/PocketPilot/issues)
 
 **Trạng thái dự án:** bản xem trước v0.1.0 chưa phát hành. Các kiểm tra cốt lõi tự động đã đạt; việc kiểm chứng trên thiết bị Windows và di động thật, cũng như mức độ người dùng thực tế sử dụng, vẫn chưa được xác lập. Dự án chưa sẵn sàng cho môi trường production (not production-ready).
 
@@ -30,7 +30,7 @@ Tìm địa chỉ IPv4 riêng (private IPv4) của Wi-Fi trên máy tính, chẳ
 
 ```powershell
 .\.venv\Scripts\python.exe make_cert.py 192.168.1.25
-.\.venv\Scripts\python.exe pocketpilot.py --host 192.168.1.25 --cert certs\server.crt --key certs\server.key
+.\.venv\Scripts\python.exe pocketpilot.py --host 192.168.1.25
 ```
 
 Gõ `ALLOW` trực tiếp trên máy tính. Kết nối điện thoại vào cùng mạng Wi-Fi tin cậy, rồi mở địa chỉ HTTPS mà máy chủ in ra. Dùng một chứng chỉ khác bằng `--cert` và `--key`. Nhập mã PIN dùng một lần hiển thị trên máy tính. Nếu Windows Firewall hỏi, chỉ cho phép trên mạng riêng (private network). **Đừng mở cổng trên router (port forwarding) hay công khai máy chủ ra mạng công cộng/Internet.** Trình duyệt có thể cảnh báo về chứng chỉ tự ký (self-signed certificate) được tạo tại máy của bạn; chỉ tiếp tục khi địa chỉ và chứng chỉ đúng là của máy của bạn, và **tuyệt đối không chấp nhận một cách mù quáng các chứng chỉ không xác định trên các mạng khác**. Dự án không dành cho truy cập không người giám sát (unattended access).
@@ -47,10 +47,10 @@ python -m unittest discover -s tests -v
 
 ## Lộ trình
 
-1. Kiểm chứng trên thiết bị thật và cải thiện độ trễ của hình ảnh xem trước màn hình.
-2. Rà soát bảo mật, kèm việc lưu token (token storage) an toàn hơn.
-3. Đóng gói ứng dụng cho Windows.
-4. Hỗ trợ thêm các hệ điều hành máy chủ khác.
+1. Kiểm chứng trên Windows và thiết bị di động thật, đồng thời cải thiện độ trễ của hình ảnh xem trước màn hình.
+2. Rà soát bảo mật, khả năng khôi phục phiên (session recovery) và tài liệu hướng dẫn cài đặt.
+3. Tính năng truy cập (accessibility) và tùy chọn đầu vào.
+4. Đóng gói và cải thiện trải nghiệm cài đặt.
 
 ## Giấy phép
 
